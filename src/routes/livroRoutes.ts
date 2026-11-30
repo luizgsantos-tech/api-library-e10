@@ -1,8 +1,11 @@
 //IMPORTA O MÉTODO ROUTER DO EXPRESS (GERENCIAR ROTAS)
 import { Router } from "express";
 
-//IMPORTA O CONTROLLER DE LIVROS
+//IMPORTA O CONTROLLER E REPOSITÓRIOS DE LIVROS
 import LivroController from "../controllers/livroControler.js";
+import type { ILivroRepository } from "../repositories/ILivroRepository.js";
+import { MongoLivroRepository } from "../repositories/MongoLivroRepository.js";
+import { PostgresLivroRepository } from "../repositories/PostgresLivroRepository.js";
 
 //IMPORTA O MIDDLEWARE (VALIDAÇÃO DE DADOS)
 import { validarDados } from "../middlewares/dataValidator.js";
@@ -10,11 +13,20 @@ import { validarDados } from "../middlewares/dataValidator.js";
 //IMPORTA OS SCHEMAS DO ZOD (VALIDADOR)
 import { criarLivroValidator, atualizarLivroValidator } from "../validators/livroValidator.js";
 
+
 //INICIALIZAR O GERENCIADOR DE ROTAS DO EXPRESS
 const router = Router();
 
+//INJEÇÃO DE DEPENDÊNCIA: INSTANCIA O REPOSITÓRIO E INJETA NO CONTROLER
+const livroRepository:ILivroRepository =
+    process.env.DB_TYPE === "postgres"
+    ? new PostgresLivroRepository()
+    : new MongoLivroRepository;
+
+const livroController = new LivroController(livroRepository);
+
 //1º - ROTAS FIXAS E DE BUSCA
-router.get("/livros", LivroController.listar);
+router.get("/livros", (req, res) => livroController.listar(req,res));
 router.get("/livros/busca", LivroController.buscarPorFiltro);
 
 //2º - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
