@@ -27,16 +27,16 @@ const livroController = new LivroController(livroRepository);
 
 //1º - ROTAS FIXAS E DE BUSCA
 router.get("/livros", (req, res) => livroController.listar(req,res));
-router.get("/livros/busca", LivroController.buscarPorFiltro);
+router.get("/livros/busca", (req, res) => livroController.buscarPorFiltro(req, res));
 
 //2º - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
-router.get("/livros/:id", LivroController.buscarPorId);
+router.get("/livros/:id", (req, res) => livroController.buscarPorId(req, res));
 
 //3º - ROTAS DE ESCRITA E REMOÇÃO (ESTÁTICAS E DINÂMICAS)
-router.post("/livros", validarDados(criarLivroValidator), LivroController.cadastrar);
-router.put("/livros/:id", validarDados(criarLivroValidator), LivroController.atualizar);
-router.patch("/livros/:id", validarDados(atualizarLivroValidator), LivroController.atualizarParcial);
-router.delete("/livros/:id", LivroController.deletar);
+router.post("/livros", validarDados(criarLivroValidator), (req, res) => livroController.cadastrar(req, res));
+router.put("/livros/:id", validarDados(criarLivroValidator), (req, res) => livroController.atualizar(req as any, res));
+router.patch("/livros/:id", validarDados(atualizarLivroValidator), (req, res) => livroController.atualizarParcial(req as any, res));
+router.delete("/livros/:id", (req, res) => livroController.deletar(req, res));
 
 //EXPORTA AS ROTAS CONFIGURADAS PARA SEREM USADAS NO APP.TS
 export default router;
