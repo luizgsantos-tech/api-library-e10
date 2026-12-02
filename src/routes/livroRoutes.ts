@@ -2,7 +2,7 @@
 import { Router } from "express";
 
 //IMPORTA O CONTROLLER E REPOSITÓRIOS DE LIVROS
-import LivroController from "../controllers/livroControler.js";
+import LivroController from "../controllers/livroController.js";
 import type { ILivroRepository } from "../repositories/ILivroRepository.js";
 import { MongoLivroRepository } from "../repositories/MongoLivroRepository.js";
 import { PostgresLivroRepository } from "../repositories/PostgresLivroRepository.js";
