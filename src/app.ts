@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import livroRoutes from "./routes/livroRoutes.js"
 import { swaggerDocument } from "./docs/swagger.js";
 import swaggerUi from "swagger-ui-express";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -18,7 +19,8 @@ app.get("/", (req: Request, res: Response) => {
     res.status(200).send("BookStore - Smart Library");
 });
 
-//REGISTRAR AS ROTAS DE "lIVROS" NA APLICAÇÃO
+//REGISTRAR AS ROTAS NA APLICAÇÃO
 app.use(livroRoutes);
+app.use(authRoutes);
 
 export default app;
