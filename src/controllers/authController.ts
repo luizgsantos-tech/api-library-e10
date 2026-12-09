@@ -53,7 +53,7 @@ export class AuthController {
                     id: createdUser.id,
                     name: createdUser.name,
                     email: createdUser.email,
-                    createdAt: createdUser.createdAt
+                    createdAt: createdUser.createAt
                 }
             });
 
@@ -118,7 +118,7 @@ export class AuthController {
                 },
 
                 jwtSecret, {
-                    expiresIn:"15m",
+                    expiresIn:"15s",
                 }
             );
 
