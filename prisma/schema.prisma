@@ -21,6 +21,9 @@ model Livro {
   pages         Int
   genre         String
   cover         String @default("https://placehold.co/300x450?text=No+Cover")
+
+  userId        String @default(dbgenerated("NULLIF(current_setting('app.current_user_id', true),'')"))
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model User {
@@ -29,6 +32,7 @@ model User {
   email         String @unique
   password      String
   createAt      DateTime @default(now())
+  livros        Livro[]
 
   @@map("users")
 }
