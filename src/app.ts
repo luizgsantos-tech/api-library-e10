@@ -4,6 +4,7 @@ import livroRoutes from "./routes/livroRoutes.js"
 import { swaggerDocument } from "./docs/swagger.js";
 import swaggerUi from "swagger-ui-express";
 import authRoutes from "./routes/authRoutes.js";
+import { notFoundHandler, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
 
@@ -22,5 +23,9 @@ app.get("/", (req: Request, res: Response) => {
 //REGISTRAR AS ROTAS NA APLICAÇÃO
 app.use(livroRoutes);
 app.use(authRoutes);
+
+//REGISTRAR AS ROTAS DE ERROS
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
