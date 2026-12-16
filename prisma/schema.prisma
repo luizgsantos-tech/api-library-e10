@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Livro {
+  id            String @id @default(uuid())
+  title         String
+  author        String
+  ano_pub       Int
+  publisher     String
+  pages         Int
+  genre         String
+  cover         String @default("https://placehold.co/300x450?text=No+Cover")
+
+  userId        String @default(dbgenerated("NULLIF(current_setting('app.current_user_id', true),'')"))
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String @id @default(uuid())
+  name          String
+  email         String @unique
+  password      String
+  createAt      DateTime @default(now())
+  livros        Livro[]
+
+  @@map("users")
+}
+
