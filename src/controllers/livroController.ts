@@ -16,6 +16,7 @@ class LivroController {
             const listaLivros = await this.livroRepository.listar();
             res.status(200).json(listaLivros);
         }catch (error){
+            console.error("Erro ao listar livros:", error);
             res.status(500).json({ mensagem: "Erro ao buscar livro." });
         }
     }
