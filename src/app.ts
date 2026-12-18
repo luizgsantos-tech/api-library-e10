@@ -13,7 +13,7 @@ const app = express();
 //PROTEÇÃO DO CABEÇALHO HTTP NA CAMADA DE ENTRADA
 app.use(helmet());
 
-//CORS:LIBERAÇÃO CONTROLADA DE CONSUMO EXTERNO
+//CORS:LIBERAÇÃO CONTROLADA DE CONSUMO EXTERNO - MODELO
 const allowedOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()): "*";
 
